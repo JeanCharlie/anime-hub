@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Anime Game Hub - Monorepo
 
-## Getting Started
+Monorepo para múltiples juegos de anime. Cada juego es una aplicación Next.js independiente.
 
-First, run the development server:
+## Estructura
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+anime-game-hub/
+├── apps/
+│   ├── hub/              # App principal (selector de juegos)
+│   └── torre-anime/      # Juego Torre Anime
+├── packages/             # Código compartido (futuro)
+│   └── ui/              # Componentes comunes
+└── turbo.json           # Configuración de Turborepo
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tecnologías
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Turborepo**: Build system y caching
+- **Next.js 16**: Framework React
+- **TypeScript**: Type safety
+- **Tailwind CSS**: Styling
+- **npm workspaces**: Gestión de dependencias
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+Desde la raíz del proyecto:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# Desarrollo de todas las apps
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Desarrollo de una app específica
+npm run dev:torre-anime    # Puerto 3009
+npm run dev:hub            # Puerto 3010
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Build de todas las apps
+npm run build
 
-## Deploy on Vercel
+# Lint de todas las apps
+npm run lint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Agregar un nuevo juego
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Crear nueva carpeta en `apps/` (ej: `apps/adivina-personaje/`)
+2. Inicializar como app Next.js independiente
+3. Agregar entrada en `apps/hub/app/page.tsx`
+4. Configurar puerto único en `package.json` del nuevo juego
+
+## Deploy
+
+Cada app puede desplegarse independientemente en Vercel:
+
+- **Hub**: `hub.vercel.app` o `tu-dominio.com`
+- **Torre Anime**: `torre-anime.vercel.app` o `tu-dominio.com/torre-anime`
